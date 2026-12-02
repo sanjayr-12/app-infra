@@ -1,0 +1,89 @@
+name: Publish Artifact to Cloudflare R2
+description: Validates a built application artifact, calculates SHA-256 and size, uploads it to a private Cloudflare R2 bucket via S3-compatible API, and writes manifest.json after upload succeeds.
+
+inputs:
+  app-name:
+    description: Human-readable application name
+    required: true
+  app-slug:
+    description: URL and object-key safe application identifier (lowercase letters, digits, hyphens)
+    required: true
+  platform:
+    description: Target platform (e.g. android, ios, linux, windows, macos, web)
+    required: true
+  artifact-type:
+    description: Artifact format (e.g. apk, aab, ipa, binary, zip, dmg, exe)
+    required: true
+  artifact-path:
+    description: Local filesystem path to the built artifact
+    required: true
+  version:
+    description: Application version string
+    required: true
+  build-id:
+    description: Unique build identifier (e.g. run_id-run_attempt)
+    required: true
+  content-type:
+    description: Artifact MIME type (e.g. application/vnd.android.package-archive)
+    required: true
+  filename:
+    description: Optional custom target filename (defaults to artifact basename)
+    required: false
+    default: ""
+  bucket:
+    description: Target R2 bucket name (falls back to R2_BUCKET environment variable)
+    required: false
+    default: ""
+  arch:
+    description: Optional target architecture/ABI (e.g. arm64-v8a, universal, amd64, arm64)
+    required: false
+    default: ""
+  commit-message:
+    description: Optional short commit summary or release label
+    required: false
+    default: ""
+  notes:
+    description: Optional short build notes
+    required: false
+    default: ""
+  allow-overwrite:
+    description: Allow overwriting an existing build manifest for the same app-slug and build-id ("true" or "false")
+    required: false
+    default: "false"
+
+outputs:
+  object-key:
+    description: R2 object key of the uploaded artifact
+    value: ${{ steps.publish.outputs.object-key }}
+  manifest-key:
+    description: R2 object key of the uploaded manifest.json
+    value: ${{ steps.publish.outputs.manifest-key }}
+  sha256:
+    description: Hex-encoded SHA-256 checksum of the artifact
+    value: ${{ steps.publish.outputs.sha256 }}
+  size-bytes:
+    description: Exact byte size of the artifact
+    value: ${{ steps.publish.outputs.size-bytes }}
+
+runs:
+  using: composite
+  steps:
+    - name: Publish artifact and manifest to R2
+      id: publish
+      shell: bash
+      env:
+        INPUT_APP_NAME: ${{ inputs.app-name }}
+        INPUT_APP_SLUG: ${{ inputs.app-slug }}
+        INPUT_PLATFORM: ${{ inputs.platform }}
+        INPUT_ARTIFACT_TYPE: ${{ inputs.artifact-type }}
+        INPUT_ARTIFACT_PATH: ${{ inputs.artifact-path }}
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_BUILD_ID: ${{ inputs.build-id }}
+        INPUT_CONTENT_TYPE: ${{ inputs.content-type }}
+        INPUT_FILENAME: ${{ inputs.filename }}
+        INPUT_BUCKET: ${{ inputs.bucket }}
+        INPUT_ARCH: ${{ inputs.arch }}
+        INPUT_COMMIT_MESSAGE: ${{ inputs.commit-message }}
+        INPUT_NOTES: ${{ inputs.notes }}
+        INPUT_ALLOW_OVERWRITE: ${{ inputs.allow-overwrite }}
+      run: node "${{ github.action_path }}/scripts/publish.mjs"

@@ -1,0 +1,20 @@
+title = "app-infra gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow documentation examples and unit test fixtures with synthetic placeholders"
+paths = [
+  '''^actions/r2-publish/tests/.*$''',
+  '''^worker/test/.*$''',
+  '''^dashboard/src/.*\.test\.tsx?$''',
+  '''^docs/.*\.md$''',
+  '''^examples/.*\.ya?ml$''',
+  '''^\.env\.example$''',
+  '''^worker/\.dev\.vars\.example$''',
+]
+regexes = [
+  '''(?i)example-(checksum|commit-sha|secret|token|key)''',
+  '''YOUR_(ACCOUNT_ID|TEAM_DOMAIN|POLICY_AUD|USERNAME|BUCKET)''',
+]

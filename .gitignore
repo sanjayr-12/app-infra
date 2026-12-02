@@ -1,0 +1,60 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+credentials.json
+.aws/
+.cloudflare/
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Wrangler and Cloudflare local state
+.wrangler/
+worker/.wrangler/
+worker/*.cpuprofile
+
+# Build outputs and temporary files
+dist/
+out/
+.next/
+.vinext/
+dashboard/out/
+dashboard/.next/
+coverage/
+*.tsbuildinfo
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Application build artifacts
+*.apk
+*.aab
+*.ipa
+*.appimage
+*.dmg
+*.exe
+*.msi
+*.deb
+*.rpm
+*.zip
+*.tar.gz
+*.tgz
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

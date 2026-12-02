@@ -1,0 +1,81 @@
+name: Build and Publish Go Binary
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "docs/**"
+      - "*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Go Linux Binary
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Build static Linux amd64 binary
+        env:
+          CGO_ENABLED: "0"
+          GOOS: linux
+          GOARCH: amd64
+        run: |
+          mkdir -p dist
+          go build -trimpath -ldflags="-s -w" -o dist/my-cli-linux-amd64 ./cmd/app
+
+      - name: Determine version
+        id: meta
+        run: echo "version=0.1.0-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload temporary binary artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: go-linux-amd64
+          path: dist/my-cli-linux-amd64
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    name: Publish Binary to Private R2
+    needs: build
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download built binary
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: go-linux-amd64
+          path: ./artifacts
+
+      - name: Publish binary to R2
+        uses: sanjayr-12/app-infra/actions/r2-publish@<COMMIT_SHA>
+        with:
+          app-name: My Go CLI
+          app-slug: my-go-cli
+          platform: linux
+          artifact-type: binary
+          artifact-path: ./artifacts/my-cli-linux-amd64
+          version: ${{ needs.build.outputs.version }}
+          build-id: ${{ github.run_id }}-${{ github.run_attempt }}
+          content-type: application/octet-stream
+          arch: amd64
+          commit-message: ${{ github.event.head_commit.message }}
+        env:
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
