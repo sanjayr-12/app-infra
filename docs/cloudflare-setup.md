@@ -5,7 +5,7 @@ All services used below operate within Cloudflare's Free tiers (\$0/month within
 ## 1. Private R2 Bucket
 
 1. In Cloudflare Dashboard → **R2 Object Storage**, create a bucket named `app-builds`.
-2. Keep **Public Access**, **`r2.dev` subdomain**, and public custom domains **disabled**.
+2. Keep **Public Access**, **Public Development URL (`r2.dev`)**, and public custom domains **disabled**.
 3. Under bucket **Settings → Object lifecycle rules**, add an expiration rule on prefix `apps/` (e.g., 60 or 90 days) to stay within the 10 GB free allowance.
 
 ## 2. Bucket-Scoped R2 API Token
@@ -16,6 +16,15 @@ All services used below operate within Cloudflare's Free tiers (\$0/month within
 
 ## 3. Initial Deploy (Wrangler CLI)
 
+Create `worker/.dev.vars` (gitignored) with temporary placeholder values so the initial Worker deployment satisfies `secrets.required` while failing closed:
+
+```dotenv
+ACCESS_TEAM_DOMAIN=https://pending.cloudflareaccess.com
+ACCESS_POLICY_AUD=pending
+```
+
+Build the dashboard and deploy the Worker:
+
 ```sh
 cd dashboard
 npm ci
@@ -24,24 +33,20 @@ npm run build
 cd ../worker
 npm ci
 npx wrangler login
-npm run deploy
+npx wrangler deploy --secrets-file .dev.vars
 ```
 
 Note the deployed Worker URL (`https://app-infra.<subdomain>.workers.dev`).
 
 ## 4. Cloudflare Access
 
-### Option A: Free `*.workers.dev` Route
-1. Open **Workers & Pages → `app-infra` → Settings → Domains & Routes**.
-2. Click **Enable Cloudflare Access** on the `workers.dev` route, then **Manage Cloudflare Access**.
-3. Create an **Allow** policy for your email (One-time PIN or GitHub/Google IdP).
-4. In **Zero Trust → Access controls → Applications → `app-infra` → Overview**, copy:
-   - **Application Audience (AUD) Tag** (`ACCESS_POLICY_AUD`)
-   - **Team Domain** (`https://<team-name>.cloudflareaccess.com` → `ACCESS_TEAM_DOMAIN`)
-
-### Option B: Custom Domain
-1. Add your hostname under **Workers & Pages → `app-infra` → Settings → Domains & Routes**, then disable `workers.dev`.
-2. In **Zero Trust → Access controls → Applications → Add an application → Self-hosted**, configure the hostname covering `/*` and `/api/*`, attach your Allow policy, and copy `ACCESS_POLICY_AUD` and `ACCESS_TEAM_DOMAIN`.
+1. If Zero Trust has not been initialized on your account, select **Zero Trust** in the Cloudflare Dashboard, pick a team name, and select the **Zero Trust Free** plan.
+2. Open **Workers & Pages → `app-infra` → Access** tab → click **Protect this Worker behind Access**.
+3. Choose **All traffic**, set an **Allow** rule using the **`Emails`** selector (exact email match, not `Emails ending in`) for your own email address, and click **Apply Access**.
+4. In **Zero Trust → Access controls → Applications → `app-infra - Cloudflare Workers` → Overview**, copy:
+   - **Application Audience (AUD) Tag → Token** (`ACCESS_POLICY_AUD`)
+   - **Team Domain** (`https://<your-team-name>.cloudflareaccess.com` → `ACCESS_TEAM_DOMAIN`)
+5. Under the **Domains** tab on the Worker, ensure **Preview** URLs remain disabled (and optionally attach a custom domain and disable `workers.dev`).
 
 ## 5. Worker Secrets
 
@@ -51,4 +56,4 @@ npx wrangler secret put ACCESS_TEAM_DOMAIN
 npx wrangler secret put ACCESS_POLICY_AUD
 ```
 
-For local `wrangler dev`, copy `worker/.dev.vars.example` to `worker/.dev.vars` and fill in both values.
+Update `worker/.dev.vars` with the real `https://<your-team-name>.cloudflareaccess.com` and AUD token for local `wrangler dev`.

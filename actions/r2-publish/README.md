@@ -6,7 +6,7 @@ Composite GitHub Action that uploads an application artifact and a schema-versio
 
 ```yaml
 - name: Publish application build
-  uses: sanjayr-12/app-infra/actions/r2-publish@<COMMIT_SHA>
+  uses: sanjayr-12/app-infra/actions/r2-publish@873d8e45564da4eae1973ed986630565bbd71bd7
   with:
     app-name: My Awesome App
     app-slug: my-awesome-app

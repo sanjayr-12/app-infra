@@ -74,7 +74,7 @@ jobs:
           path: ./artifacts
 
       - name: Publish APK to R2
-        uses: sanjayr-12/app-infra/actions/r2-publish@<COMMIT_SHA>
+        uses: sanjayr-12/app-infra/actions/r2-publish@873d8e45564da4eae1973ed986630565bbd71bd7
         with:
           app-name: Flutter Demo App
           app-slug: flutter-demo-app
