@@ -13,13 +13,13 @@ export function ErrorBanner({
 }) {
   return (
     <Alert variant="destructive" className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex items-start gap-2.5">
+      <div className="flex min-w-0 items-start gap-2.5">
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
-        <div className="space-y-0.5">
+        <div className="min-w-0 space-y-0.5">
           <p className="font-medium text-red-100">
             {isAuthExpired ? "Session expired" : "Unable to load builds"}
           </p>
-          <p className="text-xs text-red-200/80">{message}</p>
+          <p className="break-words text-xs text-red-200/80">{message}</p>
         </div>
       </div>
       <div className="flex shrink-0 gap-2">

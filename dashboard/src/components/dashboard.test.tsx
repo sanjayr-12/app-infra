@@ -265,5 +265,52 @@ describe("AppDetailClient", () => {
       "href",
       "/api/apps/my-awesome-app/builds/1002-1/download"
     );
+
+    const historyHeading = screen.getByRole("heading", { name: /Build History/i });
+    const historySection = historyHeading.closest("section");
+    expect(historySection).toHaveClass("min-w-0");
+    expect(historySection?.parentElement).toHaveClass("grid-cols-1");
+  });
+
+  it("applies mobile single-column grid and min-w-0 constraints for long commit text", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          totalApps: 1,
+          totalBuilds: 1,
+          apps: [
+            {
+              slug: "mini-workspace-very-long-application-slug-for-overflow-testing",
+              name: "Mini Workspace Long Application Name",
+              totalBuilds: 1,
+              latestBuild: {
+                id: "1003-1",
+                version: "1.2.3",
+                platform: "android",
+                artifactType: "apk",
+                sizeBytes: 33030144,
+                arch: "arm64-v8a",
+                commitMessage:
+                  "add shared screen header, fix options title under status bar, bump to 1.2.3 and test very long unbreakable token https://example.com/very/long/url/segment",
+                createdAt: "2026-12-05T05:00:00Z",
+              },
+            },
+          ],
+          recentBuilds: [],
+        }),
+        { status: 200, headers: { "content-type": "application/json" } }
+      )
+    );
+
+    render(<HomeDashboard />);
+
+    await waitFor(() => {
+      expect(screen.getByText("Mini Workspace Long Application Name")).toBeInTheDocument();
+    });
+
+    const appsHeading = screen.getByRole("heading", { name: /Applications \(1\)/i });
+    const appsGrid = appsHeading.nextElementSibling;
+    expect(appsGrid).toHaveClass("grid-cols-1", "md:grid-cols-2");
+    expect(appsGrid?.firstElementChild).toHaveClass("min-w-0");
   });
 });

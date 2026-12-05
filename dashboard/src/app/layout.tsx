@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className="min-h-screen bg-background text-foreground selection:bg-primary/25">
+      <body className="min-h-screen overflow-x-clip bg-background text-foreground selection:bg-primary/25">
         {children}
       </body>
     </html>

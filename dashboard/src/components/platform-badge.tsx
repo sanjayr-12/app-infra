@@ -20,17 +20,17 @@ export function PlatformBadge({
 }) {
   const variant = PLATFORM_STYLES[platform.toLowerCase()] ?? "secondary";
   return (
-    <div className="inline-flex flex-wrap items-center gap-1.5">
-      <Badge variant={variant} className="uppercase tracking-wide text-[11px]">
+    <div className="inline-flex min-w-0 max-w-full flex-wrap items-center gap-1.5">
+      <Badge variant={variant} className="max-w-full truncate uppercase tracking-wide text-[11px]">
         {platform}
       </Badge>
       {artifactType ? (
-        <Badge variant="outline" className="uppercase text-[11px]">
+        <Badge variant="outline" className="max-w-full truncate uppercase text-[11px]">
           {artifactType}
         </Badge>
       ) : null}
       {arch ? (
-        <Badge variant="outline" className="font-mono text-[11px]">
+        <Badge variant="outline" className="max-w-full truncate font-mono text-[11px]">
           {arch}
         </Badge>
       ) : null}

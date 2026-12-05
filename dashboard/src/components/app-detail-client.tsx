@@ -174,9 +174,9 @@ export function AppDetailClient() {
 
   if (!slug) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen w-full min-w-0 bg-background">
         <DashboardHeader />
-        <main className="mx-auto max-w-4xl px-4 py-8">
+        <main className="mx-auto w-full max-w-4xl px-3.5 py-8 sm:px-4">
           <Card>
             <CardContent className="space-y-4 py-10 text-center">
               <p className="text-sm text-muted-foreground">No application specified.</p>
@@ -192,10 +192,10 @@ export function AppDetailClient() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen w-full min-w-0 bg-background">
       <DashboardHeader onRefresh={() => void loadBuilds(page, true)} isRefreshing={refreshing} />
 
-      <main className="mx-auto max-w-5xl space-y-5 px-4 py-5 pb-14">
+      <main className="mx-auto w-full max-w-5xl space-y-5 px-3.5 py-5 pb-14 sm:px-4">
         <div className="flex items-center justify-between gap-2">
           <Link
             href="/"
@@ -217,10 +217,10 @@ export function AppDetailClient() {
         {loading ? (
           <Card>
             <CardHeader>
-              <Skeleton className="h-6 w-48" />
-              <Skeleton className="h-4 w-32" />
+              <Skeleton className="h-6 w-48 max-w-full" />
+              <Skeleton className="h-4 w-32 max-w-full" />
             </CardHeader>
-            <CardContent className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <CardContent className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
               <Skeleton className="h-12 w-full" />
               <Skeleton className="h-12 w-full" />
               <Skeleton className="h-12 w-full" />
@@ -230,10 +230,12 @@ export function AppDetailClient() {
         ) : data ? (
           <Card>
             <CardHeader className="pb-3">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <CardTitle className="text-xl">{data.app.name}</CardTitle>
-                  <CardDescription className="font-mono text-xs">{data.app.slug}</CardDescription>
+              <div className="flex min-w-0 flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+                <div className="min-w-0 sm:flex-1">
+                  <CardTitle className="break-words text-lg sm:text-xl">{data.app.name}</CardTitle>
+                  <CardDescription className="truncate font-mono text-xs">
+                    {data.app.slug}
+                  </CardDescription>
                 </div>
                 <PlatformBadge
                   platform={data.app.latestBuild.platform}
@@ -242,26 +244,28 @@ export function AppDetailClient() {
                 />
               </div>
             </CardHeader>
-            <CardContent className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-lg border border-border/70 bg-background/50 p-3">
-                <div className="text-[11px] text-muted-foreground">Total Builds</div>
-                <div className="mt-1 text-lg font-semibold tabular-nums">{data.app.totalBuilds}</div>
+            <CardContent className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+              <div className="min-w-0 rounded-lg border border-border/70 bg-background/50 p-3">
+                <div className="truncate text-[11px] text-muted-foreground">Total Builds</div>
+                <div className="mt-1 truncate text-lg font-semibold tabular-nums">
+                  {data.app.totalBuilds}
+                </div>
               </div>
-              <div className="rounded-lg border border-border/70 bg-background/50 p-3">
-                <div className="text-[11px] text-muted-foreground">Latest Version</div>
-                <div className="mt-1 font-mono text-base font-semibold">
+              <div className="min-w-0 rounded-lg border border-border/70 bg-background/50 p-3">
+                <div className="truncate text-[11px] text-muted-foreground">Latest Version</div>
+                <div className="mt-1 truncate font-mono text-sm sm:text-base font-semibold">
                   v{data.app.latestBuild.version}
                 </div>
               </div>
-              <div className="rounded-lg border border-border/70 bg-background/50 p-3">
-                <div className="text-[11px] text-muted-foreground">Platform</div>
-                <div className="mt-1 text-base font-semibold capitalize">
+              <div className="min-w-0 rounded-lg border border-border/70 bg-background/50 p-3">
+                <div className="truncate text-[11px] text-muted-foreground">Platform</div>
+                <div className="mt-1 truncate text-sm sm:text-base font-semibold capitalize">
                   {data.app.latestBuild.platform}
                 </div>
               </div>
-              <div className="rounded-lg border border-border/70 bg-background/50 p-3">
-                <div className="text-[11px] text-muted-foreground">Latest Build Date</div>
-                <div className="mt-1 text-sm font-medium">
+              <div className="min-w-0 rounded-lg border border-border/70 bg-background/50 p-3">
+                <div className="truncate text-[11px] text-muted-foreground">Latest Build Date</div>
+                <div className="mt-1 truncate text-xs sm:text-sm font-medium">
                   {formatRelativeTime(data.app.latestBuild.createdAt)}
                 </div>
               </div>
@@ -270,17 +274,17 @@ export function AppDetailClient() {
         ) : null}
 
         {!loading && data ? (
-          <div className="grid gap-5 lg:grid-cols-5">
-            <section className="lg:col-span-2 lg:order-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
+            <section className="min-w-0 lg:col-span-2 lg:order-2">
               {selectedSummary ? (
-                <Card className="sticky top-18 border-primary/25">
+                <Card className="border-primary/25 lg:sticky lg:top-18">
                   <CardHeader className="pb-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <CardTitle className="text-base">
+                    <div className="flex min-w-0 flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-2">
+                      <div className="min-w-0 sm:flex-1">
+                        <CardTitle className="truncate text-base">
                           Build v{manifest?.build.version ?? selectedSummary.version}
                         </CardTitle>
-                        <CardDescription className="font-mono text-xs">
+                        <CardDescription className="break-words font-mono text-xs">
                           ID: {selectedSummary.id}
                         </CardDescription>
                       </div>
@@ -294,48 +298,55 @@ export function AppDetailClient() {
 
                   <CardContent className="space-y-4">
                     {(manifest?.source.commitMessage || selectedSummary.commitMessage) ? (
-                      <p className="rounded-lg border border-border/70 bg-background/60 p-3 text-xs sm:text-sm text-foreground">
+                      <p className="break-words rounded-lg border border-border/70 bg-background/60 p-3 text-xs sm:text-sm text-foreground">
                         {manifest?.source.commitMessage ?? selectedSummary.commitMessage}
                       </p>
                     ) : null}
 
-                    <dl className="grid grid-cols-2 gap-3 text-xs">
-                      <div>
+                    <dl className="grid grid-cols-1 gap-3 text-xs min-[380px]:grid-cols-2">
+                      <div className="min-w-0">
                         <dt className="text-muted-foreground">Filename</dt>
-                        <dd className="mt-0.5 font-mono truncate">
+                        <dd
+                          className="mt-0.5 truncate font-mono"
+                          title={manifest?.build.filename ?? selectedSummary.filename}
+                        >
                           {manifest?.build.filename ?? selectedSummary.filename}
                         </dd>
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <dt className="text-muted-foreground">File Size</dt>
                         <dd className="mt-0.5 font-medium">
                           {formatBytes(manifest?.build.sizeBytes ?? selectedSummary.sizeBytes)}
                         </dd>
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <dt className="text-muted-foreground">Built At</dt>
-                        <dd className="mt-0.5">
+                        <dd className="mt-0.5 break-words">
                           {formatDateTime(manifest?.createdAt ?? selectedSummary.createdAt)}
                         </dd>
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <dt className="text-muted-foreground">Branch</dt>
-                        <dd className="mt-0.5 flex items-center gap-1 font-mono truncate">
+                        <dd className="mt-0.5 flex min-w-0 items-center gap-1 font-mono">
                           <GitBranch className="h-3 w-3 shrink-0 text-muted-foreground" />
-                          {manifest?.source.branch ?? selectedSummary.branch ?? "unknown"}
+                          <span className="truncate">
+                            {manifest?.source.branch ?? selectedSummary.branch ?? "unknown"}
+                          </span>
                         </dd>
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <dt className="text-muted-foreground">Commit SHA</dt>
-                        <dd className="mt-0.5 flex items-center gap-1 font-mono">
+                        <dd className="mt-0.5 flex min-w-0 items-center gap-1 font-mono">
                           <GitCommit className="h-3 w-3 shrink-0 text-muted-foreground" />
-                          {shortSha(manifest?.source.commit ?? selectedSummary.commit, 10)}
+                          <span className="truncate">
+                            {shortSha(manifest?.source.commit ?? selectedSummary.commit, 10)}
+                          </span>
                         </dd>
                       </div>
                       {manifest ? (
-                        <div>
+                        <div className="min-w-0">
                           <dt className="text-muted-foreground">Workflow Run</dt>
-                          <dd className="mt-0.5 font-mono">
+                          <dd className="mt-0.5 break-words font-mono">
                             #{manifest.source.workflowRunNumber} (attempt {manifest.source.runAttempt})
                           </dd>
                         </div>
@@ -343,16 +354,18 @@ export function AppDetailClient() {
                     </dl>
 
                     {manifest?.notes ? (
-                      <div className="text-xs">
+                      <div className="min-w-0 text-xs">
                         <div className="text-muted-foreground">Notes</div>
-                        <p className="mt-1 whitespace-pre-wrap text-foreground/90">{manifest.notes}</p>
+                        <p className="mt-1 whitespace-pre-wrap break-words text-foreground/90">
+                          {manifest.notes}
+                        </p>
                       </div>
                     ) : null}
 
-                    <div className="space-y-1.5 rounded-lg border border-border/70 bg-background/60 p-3">
-                      <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    <div className="min-w-0 space-y-1.5 rounded-lg border border-border/70 bg-background/60 p-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                         <span className="inline-flex items-center gap-1">
-                          <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                          <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
                           SHA-256 Checksum
                         </span>
                         <button
@@ -382,21 +395,24 @@ export function AppDetailClient() {
                       )}
                     </div>
 
-                    <div className="flex gap-2">
+                    <div className="flex min-w-0 items-stretch gap-2">
                       <a
                         href={getBuildDownloadUrl(slug, selectedSummary.id)}
                         className={cn(
                           buttonVariants({ variant: "default", size: "lg" }),
-                          "flex-1 text-center font-semibold"
+                          "min-w-0 flex-1 text-center font-semibold"
                         )}
                       >
                         <Download className="h-4 w-4" />
-                        Download {selectedSummary.artifactType.toUpperCase()}
+                        <span className="truncate">
+                          Download {selectedSummary.artifactType.toUpperCase()}
+                        </span>
                       </a>
                       <Button
                         type="button"
                         variant="outline"
                         size="lg"
+                        className="shrink-0"
                         onClick={() => setQrOpen(true)}
                         aria-label="Show QR code for mobile download"
                       >
@@ -408,8 +424,8 @@ export function AppDetailClient() {
               ) : null}
             </section>
 
-            <section className="space-y-3 lg:col-span-3 lg:order-1">
-              <div className="flex items-center justify-between">
+            <section className="min-w-0 space-y-3 lg:col-span-3 lg:order-1">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
                   Build History ({data.pagination.total})
                 </h2>
@@ -434,16 +450,16 @@ export function AppDetailClient() {
                       <div
                         key={build.id}
                         className={cn(
-                          "flex flex-col gap-3 p-4 transition-colors sm:flex-row sm:items-center sm:justify-between",
+                          "flex min-w-0 flex-col gap-3 p-3.5 transition-colors sm:flex-row sm:items-center sm:justify-between sm:p-4",
                           isSelected ? "bg-primary/5" : "hover:bg-secondary/40"
                         )}
                       >
                         <button
                           type="button"
                           onClick={() => setSelectedBuildId(build.id)}
-                          className="min-w-0 flex-1 text-left space-y-1 cursor-pointer"
+                          className="min-w-0 w-full flex-1 text-left space-y-1.5 cursor-pointer"
                         >
-                          <div className="flex flex-wrap items-center gap-2">
+                          <div className="flex min-w-0 flex-wrap items-center gap-2">
                             <span className="font-mono text-sm font-semibold">
                               v{build.version}
                             </span>
@@ -452,26 +468,31 @@ export function AppDetailClient() {
                               artifactType={build.artifactType}
                               arch={build.arch}
                             />
-                            <span className="font-mono text-[11px] text-muted-foreground">
+                            <span className="break-all font-mono text-[11px] text-muted-foreground">
                               #{build.id}
                             </span>
                           </div>
                           {build.commitMessage ? (
-                            <p className="truncate text-xs text-muted-foreground">
+                            <p className="line-clamp-2 break-words text-xs text-muted-foreground">
                               {build.commitMessage}
                             </p>
                           ) : null}
-                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                             <span>{formatBytes(build.sizeBytes)}</span>
                             <span>{formatRelativeTime(build.createdAt)}</span>
-                            {build.branch ? <span className="font-mono">{build.branch}</span> : null}
+                            {build.branch ? (
+                              <span className="max-w-full truncate font-mono">{build.branch}</span>
+                            ) : null}
                           </div>
                         </button>
 
-                        <div className="flex shrink-0 items-center gap-2">
+                        <div className="flex w-full shrink-0 items-center gap-2 sm:w-auto">
                           <a
                             href={getBuildDownloadUrl(slug, build.id)}
-                            className={cn(buttonVariants({ variant: "secondary", size: "sm" }))}
+                            className={cn(
+                              buttonVariants({ variant: "secondary", size: "sm" }),
+                              "w-full sm:w-auto"
+                            )}
                           >
                             <Download className="h-3.5 w-3.5" />
                             Download
@@ -484,7 +505,7 @@ export function AppDetailClient() {
               </Card>
 
               {data.pagination.totalPages > 1 ? (
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <Button
                     type="button"
                     size="sm"

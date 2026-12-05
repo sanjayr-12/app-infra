@@ -134,10 +134,10 @@ export function HomeDashboard() {
   const latestTimestamp = data?.recentBuilds[0]?.createdAt;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen w-full min-w-0 bg-background">
       <DashboardHeader onRefresh={() => void loadData(true)} isRefreshing={refreshing} />
 
-      <main className="mx-auto max-w-5xl space-y-6 px-4 py-5 pb-14">
+      <main className="mx-auto w-full max-w-5xl space-y-6 px-3.5 py-5 pb-14 sm:px-4">
         {error ? (
           <ErrorBanner
             message={error.message}
@@ -146,40 +146,40 @@ export function HomeDashboard() {
           />
         ) : null}
 
-        <section className="grid grid-cols-3 gap-2.5 sm:gap-4" aria-label="Platform summary">
+        <section className="grid grid-cols-3 gap-2 sm:gap-4" aria-label="Platform summary">
           <Card>
-            <CardContent className="p-3.5 sm:p-5">
-              <div className="flex items-center justify-between text-muted-foreground">
-                <span className="text-[11px] sm:text-xs font-medium">Apps</span>
-                <Smartphone className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            <CardContent className="p-3 sm:p-5">
+              <div className="flex items-center justify-between gap-1 text-muted-foreground">
+                <span className="truncate text-[11px] sm:text-xs font-medium">Apps</span>
+                <Smartphone className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
               </div>
-              <div className="mt-1.5 text-xl sm:text-2xl font-bold tabular-nums">
+              <div className="mt-1.5 truncate text-lg sm:text-2xl font-bold tabular-nums">
                 {loading ? <Skeleton className="h-7 w-10" /> : data?.totalApps ?? 0}
               </div>
             </CardContent>
           </Card>
 
           <Card>
-            <CardContent className="p-3.5 sm:p-5">
-              <div className="flex items-center justify-between text-muted-foreground">
-                <span className="text-[11px] sm:text-xs font-medium">Builds</span>
-                <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            <CardContent className="p-3 sm:p-5">
+              <div className="flex items-center justify-between gap-1 text-muted-foreground">
+                <span className="truncate text-[11px] sm:text-xs font-medium">Builds</span>
+                <Layers className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
               </div>
-              <div className="mt-1.5 text-xl sm:text-2xl font-bold tabular-nums">
+              <div className="mt-1.5 truncate text-lg sm:text-2xl font-bold tabular-nums">
                 {loading ? <Skeleton className="h-7 w-12" /> : data?.totalBuilds ?? 0}
               </div>
             </CardContent>
           </Card>
 
           <Card>
-            <CardContent className="p-3.5 sm:p-5">
-              <div className="flex items-center justify-between text-muted-foreground">
-                <span className="text-[11px] sm:text-xs font-medium">Latest</span>
-                <Clock className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            <CardContent className="p-3 sm:p-5">
+              <div className="flex items-center justify-between gap-1 text-muted-foreground">
+                <span className="truncate text-[11px] sm:text-xs font-medium">Latest</span>
+                <Clock className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
               </div>
-              <div className="mt-1.5 text-sm sm:text-lg font-semibold truncate">
+              <div className="mt-1.5 truncate text-xs sm:text-lg font-semibold leading-tight">
                 {loading ? (
-                  <Skeleton className="h-7 w-16" />
+                  <Skeleton className="h-7 w-16 max-w-full" />
                 ) : latestTimestamp ? (
                   formatRelativeTime(latestTimestamp)
                 ) : (
@@ -190,7 +190,7 @@ export function HomeDashboard() {
           </Card>
         </section>
 
-        <section className="space-y-3">
+        <section className="min-w-0 space-y-3">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
@@ -227,12 +227,12 @@ export function HomeDashboard() {
         </section>
 
         {loading ? (
-          <section className="grid gap-3 sm:grid-cols-2">
+          <section className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {[1, 2, 3, 4].map((item) => (
               <Card key={item}>
                 <CardHeader>
-                  <Skeleton className="h-5 w-40" />
-                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-5 w-40 max-w-full" />
+                  <Skeleton className="h-4 w-24 max-w-full" />
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <Skeleton className="h-4 w-full" />
@@ -262,61 +262,69 @@ export function HomeDashboard() {
         ) : null}
 
         {!loading && filteredApps.length > 0 ? (
-          <section className="space-y-3">
+          <section className="min-w-0 space-y-3">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
               Applications ({filteredApps.length})
             </h2>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {filteredApps.map((app) => (
                 <Card key={app.slug} className="flex flex-col justify-between">
                   <CardHeader className="pb-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
+                    <div className="flex min-w-0 items-start justify-between gap-2">
+                      <div className="min-w-0 flex-1">
                         <CardTitle className="truncate text-base sm:text-lg">{app.name}</CardTitle>
-                        <CardDescription className="font-mono text-xs">{app.slug}</CardDescription>
+                        <CardDescription className="truncate font-mono text-xs">
+                          {app.slug}
+                        </CardDescription>
                       </div>
-                      <span className="shrink-0 rounded-md bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                      <span className="shrink-0 whitespace-nowrap rounded-md bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground">
                         {app.totalBuilds} {app.totalBuilds === 1 ? "build" : "builds"}
                       </span>
                     </div>
                   </CardHeader>
 
                   <CardContent className="space-y-4">
-                    <div className="space-y-2 rounded-lg border border-border/70 bg-background/50 p-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="min-w-0 space-y-2 rounded-lg border border-border/70 bg-background/50 p-3">
+                      <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
                         <PlatformBadge
                           platform={app.latestBuild.platform}
                           artifactType={app.latestBuild.artifactType}
                           arch={app.latestBuild.arch}
                         />
-                        <span className="font-mono text-xs font-semibold text-foreground">
+                        <span className="max-w-full truncate font-mono text-xs font-semibold text-foreground">
                           v{app.latestBuild.version}
                         </span>
                       </div>
 
                       {app.latestBuild.commitMessage ? (
-                        <p className="truncate text-xs text-muted-foreground">
+                        <p className="line-clamp-2 break-words text-xs leading-relaxed text-muted-foreground">
                           {app.latestBuild.commitMessage}
                         </p>
                       ) : null}
 
-                      <div className="flex items-center justify-between text-xs text-muted-foreground">
+                      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-muted-foreground">
                         <span>{formatBytes(app.latestBuild.sizeBytes)}</span>
                         <span>{formatRelativeTime(app.latestBuild.createdAt)}</span>
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 gap-2 min-[340px]:grid-cols-2">
                       <a
                         href={getBuildDownloadUrl(app.slug, app.latestBuild.id)}
-                        className={cn(buttonVariants({ variant: "default", size: "default" }), "w-full")}
+                        className={cn(
+                          buttonVariants({ variant: "default", size: "default" }),
+                          "w-full min-w-0"
+                        )}
                       >
                         <Download className="h-4 w-4" />
                         Download
                       </a>
                       <Link
                         href={`/app?slug=${encodeURIComponent(app.slug)}`}
-                        className={cn(buttonVariants({ variant: "outline", size: "default" }), "w-full")}
+                        className={cn(
+                          buttonVariants({ variant: "outline", size: "default" }),
+                          "w-full min-w-0"
+                        )}
                       >
                         History
                         <ArrowRight className="h-4 w-4" />
@@ -338,7 +346,7 @@ export function HomeDashboard() {
         ) : null}
 
         {!loading && filteredRecent.length > 0 ? (
-          <section className="space-y-3">
+          <section className="min-w-0 space-y-3">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
               Recent Builds
             </h2>
@@ -347,17 +355,17 @@ export function HomeDashboard() {
                 {filteredRecent.map((build) => (
                   <div
                     key={`${build.appSlug}-${build.id}`}
-                    className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
+                    className="flex min-w-0 flex-col gap-3 p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4"
                   >
-                    <div className="min-w-0 space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                         <Link
                           href={`/app?slug=${encodeURIComponent(build.appSlug)}&build=${encodeURIComponent(build.id)}`}
-                          className="font-semibold hover:text-primary transition-colors truncate"
+                          className="max-w-full truncate font-semibold hover:text-primary transition-colors"
                         >
                           {build.appName}
                         </Link>
-                        <span className="font-mono text-xs text-muted-foreground">
+                        <span className="max-w-full truncate font-mono text-xs text-muted-foreground">
                           v{build.version}
                         </span>
                         <PlatformBadge
@@ -366,28 +374,37 @@ export function HomeDashboard() {
                         />
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                      <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                         <span>{formatBytes(build.sizeBytes)}</span>
                         <span>{formatRelativeTime(build.createdAt)}</span>
                         {build.commit ? (
                           <span className="font-mono">{shortSha(build.commit)}</span>
                         ) : null}
-                        {build.commitMessage ? (
-                          <span className="truncate max-w-xs">{build.commitMessage}</span>
-                        ) : null}
                       </div>
+
+                      {build.commitMessage ? (
+                        <p className="line-clamp-2 break-words text-xs text-muted-foreground sm:line-clamp-1">
+                          {build.commitMessage}
+                        </p>
+                      ) : null}
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-2">
+                    <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0 sm:items-center">
                       <Link
                         href={`/app?slug=${encodeURIComponent(build.appSlug)}&build=${encodeURIComponent(build.id)}`}
-                        className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+                        className={cn(
+                          buttonVariants({ variant: "outline", size: "sm" }),
+                          "w-full sm:w-auto"
+                        )}
                       >
                         Details
                       </Link>
                       <a
                         href={getBuildDownloadUrl(build.appSlug, build.id)}
-                        className={cn(buttonVariants({ variant: "default", size: "sm" }))}
+                        className={cn(
+                          buttonVariants({ variant: "default", size: "sm" }),
+                          "w-full sm:w-auto"
+                        )}
                       >
                         <Download className="h-3.5 w-3.5" />
                         Download
